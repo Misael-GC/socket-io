@@ -1,3 +1,4 @@
+const { log } = require('console');
 const express = require('express');
 const { createServer } = require('http');
 // const path = require('path');
@@ -15,9 +16,14 @@ app.get('/', (req, res) => {
 });
 
 io.on('connection', (socket) => {
-  console.log(socket.id + ' connected');
+//     console.log('clieentes conectados: ' + io.engine.clientsCount);
+//   console.log(socket.id + ' connected');
+    // socket.on('disconnect', () => {
+    //     console.log(`el socket ${socket.id} se ha desconectado`);
+    // });
+    socket.conn.once('upgrade', () => {
+        console.log('hemos pasado de HTTP Long-Polling a ', socket.conn.transport.name);
+    });
 });
 
-httpServer.listen(3000, () => {
-  console.log('listening on *:3000');
-});
+httpServer.listen(3000);
