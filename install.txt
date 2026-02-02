@@ -5,3 +5,4 @@ https://www.toptal.com/developers/gitignore
 
 pnpm install nodemon --save-dev
 
+https://socket.io/docs/v4/listening-to-events/
