@@ -1,0 +1,7 @@
+pnpm init
+pnpm install express socket.io --save
+pnpm install bufferutil utf-8-validate --save-dev
+https://www.toptal.com/developers/gitignore
+
+pnpm install nodemon --save-dev
+
